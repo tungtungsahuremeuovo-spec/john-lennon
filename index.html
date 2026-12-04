@@ -484,6 +484,7 @@ body::after{
 
 /* ---------- galeria ---------- */
 .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gallery-hint{display:none}
 .shot{margin:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel);transition:border-color .25s,transform .25s}
 .shot:hover{border-color:var(--line-2);transform:translateY(-2px)}
 .shot-btn{display:block;width:100%;padding:0;position:relative;aspect-ratio:1/1;overflow:hidden;cursor:zoom-in;background:var(--panel-2)}
@@ -563,6 +564,7 @@ body::after{
 .to-top svg{width:16px;height:16px}
 
 /* ---------- revelação ---------- */
+.btn,.chip,.tab-btn,.burger,.to-top,.shot-btn,.lb-btn,.nav-links a{touch-action:manipulation}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
 
@@ -643,6 +645,50 @@ body::after{
   .lb-bar{flex-direction:column;align-items:flex-start}
   .lb-actions{width:100%;justify-content:flex-end}
   .lb-stage img{max-height:62vh}
+}
+
+/* ---------- adaptação para celular ---------- */
+@media (max-width:900px){
+  .nav-links{
+    max-height:calc(100vh - 68px);
+    max-height:calc(100dvh - 68px);
+    overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  }
+  .nav-links a{min-height:46px;display:flex;align-items:center}
+}
+@media (max-width:600px){
+  .sec{padding:64px 0}
+  .hero-meta{
+    display:grid;grid-template-columns:1fr;gap:3px;
+    margin-bottom:26px;font-size:10px;letter-spacing:.11em;
+  }
+  .hero-meta span{padding:0}
+  .hero-meta span+span{padding:0;border-left:0}
+  .note-legend{display:none}
+  .chip{min-height:40px;padding:10px 14px;display:inline-flex;align-items:center}
+  .tab-btn{min-height:44px}
+  .song-row{padding:14px 4px;gap:5px}
+  .song-note{font-size:.82rem;line-height:1.5}
+  .gallery-hint{
+    display:block;margin:14px 0 0;font-family:var(--mono);font-size:9px;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--dim);
+  }
+  .gallery-grid{
+    display:flex;gap:12px;overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scroll-padding-inline:18px;
+    margin-left:-18px;margin-right:-18px;padding:0 18px 8px;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  }
+  .gallery-grid::-webkit-scrollbar{display:none}
+  .shot{flex:0 0 min(82%,360px);scroll-snap-align:start;scroll-snap-stop:always}
+  .shot figcaption{font-size:.8rem}
+  .license-note{font-size:10.5px;line-height:1.65;letter-spacing:.02em}
+  .credit-item{font-size:.8rem;padding:13px 14px}
+  .credit-item small{font-size:.72rem}
+  .sources-list li{font-size:.84rem}
+  .footer-links a{min-height:32px;display:flex;align-items:center}
+  .to-top{bottom:calc(22px + env(safe-area-inset-bottom))}
+  .footer{padding-bottom:calc(40px + env(safe-area-inset-bottom))}
 }
 @media print{
   body{background:#fff!important;color:#111!important}
@@ -787,6 +833,7 @@ body::after{
         <span class="sec-num">02 — Galeria</span>
         <h2 class="sec-title" id="gallery-title">O arquivo em <em>imagem</em></h2>
         <p class="sec-kicker">Retratos, lugares e objetos de cena. Todas as fotos vêm do Wikimedia Commons, com autor, licença e link ao lado de cada uma. Clique para ampliar.</p>
+        <p class="gallery-hint">Deslize para o lado · toque para ampliar</p>
       </div>
       <div class="gallery-grid">
         <figure class="shot reveal">
@@ -1843,7 +1890,7 @@ body::after{
           }
         });
       },
-      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px -40px 0px" }
     );
     reveals.forEach((el) => revObs.observe(el));
   } else {
